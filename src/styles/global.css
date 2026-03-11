@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-gray-50 text-gray-800;
+  }
+}
+
+/* 动漫风格滚动条 */
+@layer utilities {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gradient-to-r from-sakura-400 to-candy-pink rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gradient-to-r from-sakura-500 to-candy-pink;
+  }
+}
+
+/* 动漫风格卡片 */
+@layer components {
+  .anime-card {
+    @apply bg-white rounded-2xl shadow-lg overflow-hidden;
+    @apply transition-all duration-300 ease-out;
+    @apply hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02];
+    @apply border border-gray-100;
+  }
+  
+  .anime-card:hover {
+    box-shadow: 0 10px 40px -10px rgba(251, 146, 60, 0.3);
+  }
+  
+  /* 玻璃拟态 */
+  .glass {
+    @apply bg-white/80 backdrop-blur-md;
+    @apply border border-white/20;
+  }
+  
+  /* 渐变按钮 */
+  .btn-gradient {
+    @apply px-6 py-2 rounded-full font-medium text-white;
+    @apply bg-gradient-to-r from-sakura-400 to-candy-pink;
+    @apply transition-all duration-300;
+    @apply hover:shadow-lg hover:scale-105;
+    @apply active:scale-95;
+  }
+  
+  /* 标签样式 */
+  .tag {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm;
+    @apply bg-gray-100 text-gray-600;
+    @apply transition-all duration-200;
+    @apply hover:bg-sakura-100 hover:text-sakura-500;
+  }
+}
+
+/* 页面过渡动画 */
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main {
+  animation: pageIn 0.4s ease-out;
+}
